@@ -2,6 +2,31 @@
 
 Intended to be a Stack based virtual machine, supporting push/pop, load/store, ALU instructions, and conditional/unconditional branching; but it will also have instructions which wrap the [fogleman/gg][01] library's functions. Essentially, a vm which takes input of an assembly file using a custom ISA, and is able to do everything which that ISA supports + output images.
 
+> [!NOTE]
+> This project's progress is currently paused.
+
+I started this project earlier this summer because I needed a tool to help me draw simple pictures and diagrams easily in a text editor. I had already been using the GG library to draw plots using Go in the past, and so wanted to incorporate that library into a little VM. A lot of the original idea has been implemented (specifically the core vm, and also parts of the GG functions, with bugs), but in doing so I found an existing alternative which does almost everything I need: [Pikchr][02].
+
+The syntax of Pikchr is very close to english, which actually made it hard to understand at first. But there is a [syntax guide][03] which made everything click (think like a parser, makes it easier :smile:). Unlike GGVM, you cannot loop, recurse, import, or even call functions really (they are just macro expansions, not true jump points), but it has everything else that is *most important* to have when you consider that this is a drawing tool. Clearly alot of thought was put into its design.
+
+For example, this simple Pikchr script generates a smiley (there is most likely an even simpler equivalent). Try it in [PikchrShow][04].
+
+```
+circle rad 3cm fill yellow
+
+circle rad 5mm fill white at first circle.c + (-1cm,1cm); dot rad 2mm at last circle.c
+circle rad 5mm fill white at first circle.c + (1cm,1cm); dot rad 2mm at last circle.c
+
+line from first circle.c + (0,5mm) down 1cm right 5mm then go left 5mm
+
+arc ccw from first circle.c + (-2cm,0) to first circle.c + (0,-2cm)
+arc ccw to first circle.c + (2cm,0)
+```
+
+Kudos to Mr. Richard Hipp for making it (same guy behind SQLite btw, insane rabbit hole highly recommend).
+
+This doesn't mean and end for GGVM. Enhanced V2 coming soon!
+
 ## Why
 
 Lately I've been using the gg library for an unrelated project, to generate custom plots. However, I found that to tweak a generated image, you must edit your Go code, and then recompile and run it, which gets tedious after a short while and is in my opinion, wasteful of compute resources. 
@@ -86,3 +111,6 @@ Below is all the things which I want the vm to be capable of doing, on top of ev
 
 <!-- Links -->
 [01]: https://github.com/fogleman/gg
+[02]: https://pikchr.org/
+[03]: https://pikchr.org/home/doc/trunk/doc/grammar.md
+[04]: https://pikchr.org/home/pikchrshow
